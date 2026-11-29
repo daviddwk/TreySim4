@@ -33,6 +33,8 @@ class Trey {
         void pickupItem(BootThrowTraits traits, std::filesystem::path texture);
         void pickupItem(BootKickTraits traits, std::filesystem::path texture);
 
+        void emptyItems();
+
         Eend::Point getPosition();
         Eend::Point2D getPosition2D();
         float getRadius();

@@ -87,6 +87,12 @@ void Trey::pickupItem(BootKickTraits traits, std::filesystem::path texture) {
     boot_kick.addTraits(traits, texture);
 }
 
+void Trey::emptyItems() {
+    boot_circle.emptyTraits();
+    boot_throw.emptyTraits();
+    boot_kick.emptyTraits();
+}
+
 Eend::Point Trey::getPosition() { return position; };
 Eend::Point2D Trey::getPosition2D() { return Eend::Point2D(position.x, position.y); };
 float Trey::getRadius() { return M_TREY_RADIUS; }

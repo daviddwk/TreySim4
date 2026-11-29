@@ -30,7 +30,7 @@
   "Items": [
     {
       "tag" : "testCircle1",
-      "texture" : "resources/boot",
+      "texture" : "resources/bootCircle",
       "position" : [13, 15],
       "frequency" : 500,
       "type" : "circle",
@@ -43,7 +43,7 @@
     },
     {
       "tag" : "testCircle2",
-      "texture" : "resources/boot",
+      "texture" : "resources/bootCircle",
       "position" : [15, 15],
       "frequency" : 1000,
       "type" : "circle",
@@ -56,7 +56,7 @@
     },
     {
       "tag" : "testThrow1",
-      "texture": "resources/boot",
+      "texture": "resources/bootThrow",
       "position" : [18, 18],
       "frequency" : 5000,
       "type" : "throw",

@@ -201,6 +201,7 @@ static void onRespawn() {
     Trey::get().health.heal(100);
     Trey::get().setPosition(Park::get().getSpawn());
     Trey::get().setAlive(true);
+    Trey::get().emptyItems();
     Eendgine::Entities::shrink();
 }
 
