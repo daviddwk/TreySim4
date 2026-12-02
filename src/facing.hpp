@@ -4,7 +4,9 @@
 
 enum class Direction { up, upRight, right, downRight, down, downLeft, left, upLeft };
 
-Direction oppositeDirection(Direction direction);
+Direction operator-(Direction dir, unsigned int i);
+Direction operator+(Direction dir, unsigned int i);
+Direction operator-(Direction dir);
 
 namespace Eend = Eendgine;
 

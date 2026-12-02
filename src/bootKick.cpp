@@ -8,31 +8,34 @@
 
 constexpr float KICK_DEFAULT_RADIUS = 7.5f;
 constexpr float KICK_DEFAULT_OFFSET = 3.0f;
+constexpr int KICK_DEFAULT_NUMBER = 1;
 
 // traits
-BootKickTraits::BootKickTraits(float kick_offset, float kick_radius)
-    : kick_offset(kick_offset), kick_radius(kick_radius) {};
+BootKickTraits::BootKickTraits(float kick_offset, float kick_radius, int kick_number)
+    : kick_offset(kick_offset), kick_radius(kick_radius), kick_number(kick_number) {};
 
 BootKickTraits& BootKickTraits::operator+=(const BootKickTraits& rhs) {
     kick_offset += rhs.kick_offset;
     kick_radius += rhs.kick_radius;
+    kick_number += rhs.kick_number;
     return *this;
 }
 
 BootKickTraits& BootKickTraits::operator-=(const BootKickTraits& rhs) {
     kick_offset -= rhs.kick_offset;
     kick_radius -= rhs.kick_radius;
+    kick_number -= rhs.kick_number;
     return *this;
 }
 
 // item
-BootKickItem::BootKickItem(float kick_offset, float kick_radius)
-    : traits(kick_offset, kick_radius) {};
+BootKickItem::BootKickItem(float kick_offset, float kick_radius, int kick_number)
+    : traits(kick_offset, kick_radius, kick_number) {};
 
 // circle
 BootKick::BootKick()
     : boot_rotation(1.0f, 0.0f),
-      trait_queue(BootKickTraits(KICK_DEFAULT_OFFSET, KICK_DEFAULT_RADIUS)) {
+      trait_queue(BootKickTraits(KICK_DEFAULT_OFFSET, KICK_DEFAULT_RADIUS, KICK_DEFAULT_NUMBER)) {
 
     // item_traits.emplace(0.0f, 0.0f, 0.0f); // DEBUG
 }
@@ -44,11 +47,27 @@ void BootKick::update() { trait_queue.update(); }
 void BootKick::kick(Eend::Point position, Direction direction, float& upVelocity) const {
     upVelocity = 20.0f;
 
-    Eend::Particles::get().create(position, 2, getKickParticleProperties(direction));
-    Eend::Particles::get().create(
-        position,
-        2,
-        getKickParticleProperties(oppositeDirection(direction)));
+    switch (trait_queue.getTraitsTotal().kick_number) {
+    case 1:
+        Eend::Particles::get().create(position, 2, getKickParticleProperties(direction));
+        break;
+    case 2:
+        Eend::Particles::get().create(position, 2, getKickParticleProperties(direction + 1));
+        Eend::Particles::get().create(position, 2, getKickParticleProperties(direction - 1));
+        break;
+    case 3:
+        Eend::Particles::get().create(position, 2, getKickParticleProperties(direction));
+        Eend::Particles::get().create(position, 2, getKickParticleProperties((-direction) + 1));
+        Eend::Particles::get().create(position, 2, getKickParticleProperties((-direction) - 1));
+        break;
+    default:
+        Eend::Particles::get().create(position, 2, getKickParticleProperties(direction));
+        Eend::Particles::get().create(position, 2, getKickParticleProperties(-direction));
+        Eend::Particles::get().create(position, 2, getKickParticleProperties((-direction) + 2));
+        Eend::Particles::get().create(position, 2, getKickParticleProperties((-direction) - 2));
+        break;
+    }
+
     Eend::Particles::get().create(position, 5, getJumpParticleProperties());
     Eend::Audio::get().playNoise("resources/noises/Quack_Fart_Noise_44k.wav", 100.0f);
 }

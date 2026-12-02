@@ -14,18 +14,19 @@ namespace Eend = Eendgine;
 class BootKickTraits {
     public:
         BootKickTraits() = default;
-        BootKickTraits(float kick_offset, float kick_radius);
+        BootKickTraits(float kick_offset, float kick_radius, int kick_number);
 
         BootKickTraits& operator+=(const BootKickTraits& rhs);
         BootKickTraits& operator-=(const BootKickTraits& rhs);
 
         float kick_offset;
         float kick_radius;
+        int kick_number;
 };
 
 class BootKickItem {
     public:
-        BootKickItem(float kick_offset, float kick_radius);
+        BootKickItem(float kick_offset, float kick_radius, int kick_number);
         const BootKickTraits traits;
 
     private:

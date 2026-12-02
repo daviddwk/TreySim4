@@ -1,6 +1,70 @@
 #include "facing.hpp"
 
-Direction oppositeDirection(Direction direction) {
+Direction operator-(Direction dir, unsigned int i) {
+    for (unsigned int idx = 0; idx < i; ++idx) {
+        switch (dir) {
+        case Direction::up:
+            dir = Direction::upLeft;
+            break;
+        case Direction::upRight:
+            dir = Direction::up;
+            break;
+        case Direction::right:
+            dir = Direction::upRight;
+            break;
+        case Direction::downRight:
+            dir = Direction::right;
+            break;
+        case Direction::down:
+            dir = Direction::downRight;
+            break;
+        case Direction::downLeft:
+            dir = Direction::down;
+            break;
+        case Direction::left:
+            dir = Direction::downLeft;
+            break;
+        case Direction::upLeft:
+            dir = Direction::left;
+            break;
+        }
+    }
+    return dir;
+}
+
+Direction operator+(Direction dir, unsigned int i) {
+    for (unsigned int idx = 0; idx < i; ++idx) {
+        switch (dir) {
+        case Direction::up:
+            dir = Direction::upRight;
+            break;
+        case Direction::upRight:
+            dir = Direction::right;
+            break;
+        case Direction::right:
+            dir = Direction::downRight;
+            break;
+        case Direction::downRight:
+            dir = Direction::down;
+            break;
+        case Direction::down:
+            dir = Direction::downLeft;
+            break;
+        case Direction::downLeft:
+            dir = Direction::left;
+            break;
+        case Direction::left:
+            dir = Direction::upLeft;
+            break;
+        case Direction::upLeft:
+            dir = Direction::up;
+            break;
+        }
+    }
+    return dir;
+}
+
+Direction operator-(Direction direction) {
     switch (direction) {
     case Direction::up:
         return Direction::down;
@@ -19,7 +83,8 @@ Direction oppositeDirection(Direction direction) {
     case Direction::upLeft:
         return Direction::downRight;
     }
-};
+    return direction;
+}
 
 Facing::Facing() : m_direction(Direction::down), m_lastUp(true), m_lastRight(true) {}
 
@@ -59,7 +124,7 @@ void Facing::setDirection(Direction direction) {
 
 Direction Facing::getDirection() { return m_direction; }
 
-Direction Facing::getOpposite() { return oppositeDirection(m_direction); }
+Direction Facing::getOpposite() { return -m_direction; }
 
 Direction Facing::getUpOrDown() { return m_lastUp ? Direction::up : Direction::down; }
 Direction Facing::getLeftOrRight() { return m_lastRight ? Direction::right : Direction::left; }
