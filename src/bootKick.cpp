@@ -8,7 +8,7 @@
 
 constexpr float KICK_DEFAULT_RADIUS = 7.5f;
 constexpr float KICK_DEFAULT_OFFSET = 3.0f;
-constexpr int KICK_DEFAULT_NUMBER = 1;
+constexpr int KICK_DEFAULT_NUMBER = 3;
 
 // traits
 BootKickTraits::BootKickTraits(float kick_offset, float kick_radius, int kick_number)
@@ -74,13 +74,68 @@ void BootKick::kick(Eend::Point position, Direction direction, float& upVelocity
 
 void BootKick::hit(Eend::Point trey_position, Direction direction, Dog& dog) const {
     const BootKickTraits traits_total = trait_queue.getTraitsTotal();
-    Eend::Vector2D offsetVector =
-        vectorFromDirection(direction) * traits_total.kick_offset; // TODO use traits
-    Eend::Point kickSphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
-    Eend::Sphere kickSphere(trey_position + kickSphereOffset, traits_total.kick_radius);
+    const int kick_number = trait_queue.getTraitsTotal().kick_number;
 
-    bool kicked = pointOnSphere(dog.getPosition3d(), kickSphere);
-    // TODO mechanism for excluding behind Trey
+    Eend::Vector2D offsetVector = vectorFromDirection(direction) * traits_total.kick_offset;
+    Eend::Point sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+    Eend::Sphere kickSphere(trey_position + sphereOffset, traits_total.kick_radius);
+
+    bool kicked = false;
+
+    if (kick_number == 1) {
+        offsetVector = vectorFromDirection(direction) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+
+    } else if (kick_number == 2) {
+        offsetVector = vectorFromDirection(direction + 1) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+
+        offsetVector = vectorFromDirection(direction + 1) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+
+    } else if (kick_number == 3) {
+        offsetVector = vectorFromDirection(direction) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+
+        offsetVector = vectorFromDirection(-direction + 1) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+
+        offsetVector = vectorFromDirection(-direction - 1) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+
+    } else {
+        offsetVector = vectorFromDirection(direction) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+
+        offsetVector = vectorFromDirection(-direction) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+
+        offsetVector = vectorFromDirection(-direction + 2) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+
+        offsetVector = vectorFromDirection(-direction - 2) * traits_total.kick_offset;
+        sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
+        kickSphere = Eend::Sphere(trey_position + sphereOffset, traits_total.kick_radius);
+        kicked |= pointOnSphere(dog.getPosition3d(), kickSphere);
+    }
 
     if (kicked) {
         dog.kick(glm::normalize(dog.getPosition3d() - trey_position));
