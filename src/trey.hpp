@@ -5,13 +5,11 @@
 #include <Eendgine/types.hpp>
 #include <GL/gl.h>
 
-#include <memory>
 #include <optional>
 
 #include "dog.hpp"
 #include "facing.hpp"
 #include "healthBar.hpp"
-#include "items.hpp"
 
 #include "bootCircle.hpp"
 #include "bootKick.hpp"
@@ -96,5 +94,4 @@ class Trey {
         Facing facing;
         bool moving;
         bool alive;
-        std::optional<Item::Type> item;
 };

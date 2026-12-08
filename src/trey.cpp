@@ -23,8 +23,7 @@ Trey::Trey()
       body_id(Eend::Entities::boards().insert(std::filesystem::path("resources/Trey/body"))),
       eye_id(Eend::Entities::boards().insert(std::filesystem::path("resources/Trey/eye"))),
       position(Eend::Point(0.0f)), rotation(Eend::Angle(0.0f)), target_rotation(Eend::Angle(0.0f)),
-      body_timer(0.075f), kicking(true), in_air(false), up_velocity(0.0f), alive(true),
-      item(std::nullopt) {
+      body_timer(0.075f), kicking(true), in_air(false), up_velocity(0.0f), alive(true) {
 
     Eend::Board* const body = Eend::Entities::boards().getRef(body_id);
     Eend::Board* const eye = Eend::Entities::boards().getRef(eye_id);

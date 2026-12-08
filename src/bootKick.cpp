@@ -8,7 +8,7 @@
 
 constexpr float KICK_DEFAULT_RADIUS = 7.5f;
 constexpr float KICK_DEFAULT_OFFSET = 3.0f;
-constexpr int KICK_DEFAULT_NUMBER = 3;
+constexpr int KICK_DEFAULT_NUMBER = 1;
 
 // traits
 BootKickTraits::BootKickTraits(float kick_offset, float kick_radius, int kick_number)
@@ -82,6 +82,8 @@ void BootKick::hit(Eend::Point trey_position, Direction direction, Dog& dog) con
 
     bool kicked = false;
 
+    // TODO sphere collision is bad, but so is pie slice collision
+    // I think I want a slice with a fatter base. Figure out what feels good there
     if (kick_number == 1) {
         offsetVector = vectorFromDirection(direction) * traits_total.kick_offset;
         sphereOffset = Eend::Vector(offsetVector.x, offsetVector.y, 0.0f);
