@@ -59,7 +59,7 @@ DropParty::DropParty(std::filesystem::path parkPath) {
     } else if (!itemsJson.isArray()) {
         Eend::fatalError("Items exsists but isn't an array");
     }
-    for (int itemSpawnIdx = 0; itemSpawnIdx < itemsJson.size(); ++itemSpawnIdx) {
+    for (unsigned int itemSpawnIdx = 0; itemSpawnIdx < itemsJson.size(); ++itemSpawnIdx) {
 
         Json::Value itemJson = itemsJson[itemSpawnIdx];
 

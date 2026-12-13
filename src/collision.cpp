@@ -1,7 +1,7 @@
 #include "collision.hpp"
 
 #include <glm/glm.hpp>
-#define GLM_ENABLE_EXPERIMENTAL 1
+#define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/vector_angle.hpp>
 
 bool pointOnRectangle(Eend::Point2D point, Eend::Rectangle rectangle) {

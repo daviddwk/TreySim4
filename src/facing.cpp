@@ -130,45 +130,49 @@ Direction Facing::getUpOrDown() { return m_lastUp ? Direction::up : Direction::d
 Direction Facing::getLeftOrRight() { return m_lastRight ? Direction::right : Direction::left; }
 
 Eend::Angle Facing::getAngle() {
+    Eend::Angle angle = Eend::Angle(0.0f);
     switch (m_direction) {
     case Direction::up:
-        return Eend::Angle(45.0f) * 0.0f;
+        angle = Eend::Angle(45.0f) * 0.0f;
     case Direction::upRight:
-        return Eend::Angle(45.0f) * 1.0f;
+        angle = Eend::Angle(45.0f) * 1.0f;
     case Direction::right:
-        return Eend::Angle(45.0f) * 2.0f;
+        angle = Eend::Angle(45.0f) * 2.0f;
     case Direction::downRight:
-        return Eend::Angle(45.0f) * 3.0f;
+        angle = Eend::Angle(45.0f) * 3.0f;
     case Direction::down:
-        return Eend::Angle(45.0f) * 4.0f;
+        angle = Eend::Angle(45.0f) * 4.0f;
     case Direction::downLeft:
-        return Eend::Angle(45.0f) * 5.0f;
+        angle = Eend::Angle(45.0f) * 5.0f;
     case Direction::left:
-        return Eend::Angle(45.0f) * 6.0f;
+        angle = Eend::Angle(45.0f) * 6.0f;
     case Direction::upLeft:
-        return Eend::Angle(45.0f) * 7.0f;
+        angle = Eend::Angle(45.0f) * 7.0f;
     }
+    return angle;
 }
 
 Eend::Vector2D vectorFromDirection(Direction direction) {
+    Eend::Vector2D vector = Eend::Vector2D(0.0f);
     // clang-format off
     switch (direction) {
     case Direction::up:
-        return Eend::Vector2D(                0.0f,                1.0f);
+        vector = Eend::Vector2D(                0.0f,                1.0f);
     case Direction::upRight:
-        return Eend::Vector2D(  Eend::INV_SQRT_TWO,  Eend::INV_SQRT_TWO);
+        vector = Eend::Vector2D(  Eend::INV_SQRT_TWO,  Eend::INV_SQRT_TWO);
     case Direction::right:
-        return Eend::Vector2D(                1.0f,                0.0f);
+        vector = Eend::Vector2D(                1.0f,                0.0f);
     case Direction::downRight:
-        return Eend::Vector2D(  Eend::INV_SQRT_TWO, -Eend::INV_SQRT_TWO);
+        vector = Eend::Vector2D(  Eend::INV_SQRT_TWO, -Eend::INV_SQRT_TWO);
     case Direction::down:
-        return Eend::Vector2D(                0.0f,               -1.0f);
+        vector = Eend::Vector2D(                0.0f,               -1.0f);
     case Direction::downLeft:
-        return Eend::Vector2D( -Eend::INV_SQRT_TWO, -Eend::INV_SQRT_TWO);
+        vector = Eend::Vector2D( -Eend::INV_SQRT_TWO, -Eend::INV_SQRT_TWO);
     case Direction::left:
-        return Eend::Vector2D(               -1.0f,                0.0f);
+        vector = Eend::Vector2D(               -1.0f,                0.0f);
     case Direction::upLeft:
-        return Eend::Vector2D( -Eend::INV_SQRT_TWO,  Eend::INV_SQRT_TWO);
+        vector = Eend::Vector2D( -Eend::INV_SQRT_TWO,  Eend::INV_SQRT_TWO);
     }
     // clang-format on
+    return vector;
 }

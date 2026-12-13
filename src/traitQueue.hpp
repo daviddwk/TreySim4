@@ -2,6 +2,7 @@
 
 #include <Eendgine/entityBatches.hpp>
 #include <Eendgine/frameLimiter.hpp>
+#include <Eendgine/timer.hpp>
 
 #include <filesystem>
 
@@ -9,7 +10,7 @@ namespace Eend = Eendgine;
 
 template <typename T, float F> class TraitQueue {
     public:
-        TraitQueue(T default_traits) : traits_total(default_traits) {};
+        TraitQueue(T default_traits) : m_remove(5.0f), traits_total(default_traits) {};
         ~TraitQueue() {
             for (auto& [traits, panel_id] : items) {
                 Eend::Entities::panels().erase(panel_id);
@@ -24,10 +25,9 @@ template <typename T, float F> class TraitQueue {
         T getTraitsTotal() const { return traits_total; }
 
         void update() {
-            last_remove += Eend::FrameLimiter::get().deltaTime; // TODO didn't I make timers
 
-            if (!isEmpty() && (last_remove > 5.0f)) {
-                last_remove = 0.0f;
+            if (m_remove.update(Eend::FrameLimiter::get().deltaTime)) {
+                m_remove.reset();
                 popTrait();
             }
         }
@@ -36,7 +36,7 @@ template <typename T, float F> class TraitQueue {
 
         void addTrait(T newTraits, std::filesystem::path texture) {
             if (isEmpty()) {
-                last_remove = 0.0f;
+                m_remove.reset();
             }
             Eend::PanelId newPanelId = Eend::Entities::panels().insert(texture);
             traits_total += newTraits;
@@ -73,7 +73,7 @@ template <typename T, float F> class TraitQueue {
         }
 
     private:
-        float last_remove = 0;
+        Eend::Timer m_remove;
         T traits_total;
         std::vector<std::tuple<T, Eend::PanelId>> items;
 };

@@ -127,7 +127,7 @@ void PuppyMill::wavesFromJson(
 
     Json::Value dogWavesJson = rootJson["Waves"];
     if (!dogWavesJson.isArray()) Eend::fatalError("No Dog waves array");
-    for (int dogWaveIdx = 0; dogWaveIdx < dogWavesJson.size(); ++dogWaveIdx) {
+    for (unsigned int dogWaveIdx = 0; dogWaveIdx < dogWavesJson.size(); ++dogWaveIdx) {
         Json::Value durationJson = dogWavesJson[dogWaveIdx]["duration"];
         Json::Value dogSpawnsJson = dogWavesJson[dogWaveIdx]["spawns"];
 
@@ -139,7 +139,7 @@ void PuppyMill::wavesFromJson(
         }
 
         m_spawnWaves.emplace_back(duration);
-        for (int dogSpawnIdx = 0; dogSpawnIdx < dogSpawnsJson.size(); ++dogSpawnIdx) {
+        for (unsigned int dogSpawnIdx = 0; dogSpawnIdx < dogSpawnsJson.size(); ++dogSpawnIdx) {
             Json::Value dogSpawnJson = dogSpawnsJson[dogSpawnIdx];
             processSpawnJson(dogSpawnJson, m_spawnWaves[dogWaveIdx].spawns);
         }
