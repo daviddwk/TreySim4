@@ -8,7 +8,6 @@
 #include <Eendgine/jsonUtils.hpp>
 #include <Eendgine/random.hpp>
 
-#include <fstream>
 #include <glm/glm.hpp>
 #include <json/json.h>
 #include <print>
@@ -20,9 +19,7 @@ float calcKnockback(float depthRatio) {
     return pow(depthRatio, 2.0f);
 }
 
-PuppyMill::PuppyMill(std::weak_ptr<Terrain> terrain, std::filesystem::path parkPath)
-    : m_numKilled(0), m_terrain(terrain), m_waveIdx(0) {
-
+PuppyMill::PuppyMill(std::filesystem::path parkPath) : m_numKilled(0), m_waveIdx(0) {
     wavesFromJson(parkPath, m_spawnWaves);
 }
 
@@ -79,7 +76,9 @@ void PuppyMill::spawn() {
     for (Spawn& spawn : m_spawnWaves[m_waveIdx].spawns) {
         if (spawn.nextSpawn.update(dt)) {
             m_dogs.emplace_back(
-                m_terrain.lock().get()->positionAtTile(spawn.tile),
+                // a bit weird becasue puppy mill and terrain are both in park
+                // but isn't really causing any isues
+                Park::get().positionAtTile(spawn.tile),
                 Eend::Scale2D(5.0f, 5.0f),
                 0.0f,
                 spawn.dogType);

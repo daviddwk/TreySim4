@@ -20,11 +20,10 @@
 #include "hud.hpp"
 #include "menu.hpp"
 #include "park.hpp"
-#include "text.hpp"
 #include "textBox.hpp"
 #include "trey.hpp"
 
-#define OVERHEAD
+// #define OVERHEAD
 
 namespace Eend = Eendgine;
 

@@ -63,9 +63,7 @@ class Park {
 
         std::optional<std::filesystem::path> m_nextParkPath = std::nullopt;
 
-        // TODO AHHH fix relationship between puppy mill and terrain
-        std::shared_ptr<Terrain> m_terrain;
-        // part of park and dog spawns should be a part of the park format TODO
+        std::unique_ptr<Terrain> m_terrain;
         std::unique_ptr<PuppyMill> m_puppyMill;
         std::unique_ptr<DropParty> m_dropParty;
 

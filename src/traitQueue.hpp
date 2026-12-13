@@ -44,7 +44,7 @@ template <typename T, float F> class TraitQueue {
             positionIcons();
         }
 
-        void popTrait() { // TODO should total traits be passed or internal?
+        void popTrait() {
             if (!isEmpty()) {
                 auto& item = items.front();
                 T oldTraits = std::get<T>(item);

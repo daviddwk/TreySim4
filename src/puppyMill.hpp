@@ -36,7 +36,7 @@ class PuppyMill {
         };
 
     public:
-        PuppyMill(std::weak_ptr<Terrain> terrain, std::filesystem::path parkPath);
+        PuppyMill(std::filesystem::path parkPath);
 
         // returns true if wave overflow
         bool setWaveIdx(std::vector<Dog>::size_type waveIdx);
@@ -67,6 +67,5 @@ class PuppyMill {
         std::vector<Dog> m_dogs;
         unsigned int m_numKilled;
 
-        std::weak_ptr<Terrain> m_terrain;
         std::vector<Dog>::size_type m_waveIdx;
 };

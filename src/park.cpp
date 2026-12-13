@@ -6,8 +6,8 @@ const std::filesystem::path parksPath = std::filesystem::path("resources/parks")
 
 // should be path to park format, not png height map
 Park::Park(std::filesystem::path parkPath)
-    : m_terrain(std::make_shared<Terrain>(parksPath / parkPath)),
-      m_puppyMill(std::make_unique<PuppyMill>(m_terrain, parksPath / parkPath)),
+    : m_terrain(std::make_unique<Terrain>(parksPath / parkPath)),
+      m_puppyMill(std::make_unique<PuppyMill>(parksPath / parkPath)),
       m_dropParty(std::make_unique<DropParty>(parksPath / parkPath)), m_path(parksPath / parkPath) {
 }
 
@@ -47,7 +47,7 @@ void Park::update(bool activeCutscene) {
 }
 
 void Park::reset() {
-    m_puppyMill.reset(new PuppyMill(m_terrain, m_path));
+    m_puppyMill.reset(new PuppyMill(m_path));
     m_dropParty.reset(new DropParty(m_path));
     Trey::get().setPosition(m_terrain->getSpawn());
 }
