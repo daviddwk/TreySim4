@@ -52,11 +52,16 @@ void Park::reset() {
     Trey::get().setPosition(m_terrain->getSpawn());
 }
 
-bool Park::setWaveIdx(std::vector<Dog>::size_type waveIdx) {
+bool Park::setWaveIdx(int waveIdx) {
+    // TODO could make this better but eh
+    m_dropParty->setWaveIdx(waveIdx);
     return m_puppyMill->setWaveIdx(waveIdx);
 }
 
-bool Park::nextWave() { return m_puppyMill->nextWave(); }
+bool Park::nextWave() {
+    m_dropParty->nextWave();
+    return m_puppyMill->nextWave();
+}
 
 unsigned int Park::getNumDogsKilled() { return m_puppyMill->getNumKilled(); }
 

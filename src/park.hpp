@@ -31,7 +31,7 @@ class Park {
         Eend::Point positionAtTile(Tile tile, float heightOffset);
 
         // true if overflow
-        bool setWaveIdx(std::vector<Dog>::size_type waveIdx);
+        bool setWaveIdx(int waveIdx);
         // true if hit the end
         bool nextWave();
 

@@ -125,14 +125,17 @@ DropParty::DropParty(std::filesystem::path parkPath) {
     }
 }
 
+void DropParty::setWaveIdx(int waveIdx) {}
+
+void DropParty::nextWave() {}
+
 void DropParty::update() {
     // spawn things
     float dt = Eend::FrameLimiter::get().deltaTime;
     for (Spawn& spawn : m_spawns) {
-        if (spawn.timer) {                                // if it's an auto spawner
-            if (!spawn.item && spawn.timer->update(dt)) { // if its empty and it's time
-                spawnItem(spawn);
-            }
+        // if it's an autospawner & it's empty & it's time
+        if (spawn.timer && spawn.item && spawn.timer->update(dt)) {
+            spawnItem(spawn);
         }
     }
     // get item

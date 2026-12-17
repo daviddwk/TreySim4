@@ -71,6 +71,9 @@ class DropParty {
         void update();
         void spawn(std::string tag);
 
+        void setWaveIdx(int waveIdx);
+        void nextWave();
+
     private:
         void spawnItem(Spawn& spawn);
 
